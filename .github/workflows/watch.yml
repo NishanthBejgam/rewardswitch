@@ -49,6 +49,9 @@ jobs:
           restore-keys: harvest-
 
       - name: Harvest DesiDime + Telegram
+        env:
+          # DesiDime 403s the runner; with this set its pages go through ScrapingAnt
+          RS_SCRAPING_KEY: ${{ secrets.SCRAPING_KEY }}
         run: python3 tools/harvest.py | tee harvest.log
 
       - name: Save harvest state

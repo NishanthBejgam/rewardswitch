@@ -89,7 +89,34 @@ def _urllib(url, follow, timeout, why):
         return r.status, r.geturl(), r.read().decode("utf-8", "replace")
 
 
+# DesiDime answers GitHub's runners with 403 (since ~18 Nov 2026), so with a
+# ScrapingAnt key (RS_SCRAPING_KEY, the SCRAPING_KEY secret) every desidime.com
+# read goes through ScrapingAnt from an Indian IP: plain first (~1 credit),
+# residential if that is refused too.
+ANT_KEY = os.environ.get("RS_SCRAPING_KEY", "").strip()
+ANT_URL = "https://api.scrapingant.com/v2/general?url={url}&x-api-key={key}&browser=false&proxy_country=IN"
+
+
+def _via_ant(url, timeout=60):
+    last = None
+    for extra in ("", "&proxy_type=residential"):
+        target = ANT_URL.format(url=urllib.parse.quote(url, safe=""), key=ANT_KEY) + extra
+        try:
+            req = urllib.request.Request(target, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise IOError("scrapingant: %s" % last)
+
+
+def _proxied(url):
+    return bool(ANT_KEY) and urllib.parse.urlparse(url).netloc.lower().endswith("desidime.com")
+
+
 def _get(url, timeout=20):
+    if _proxied(url):
+        return _via_ant(url)
     status, _, body = _curl(url, timeout=timeout)
     if status >= 400:
         raise IOError("HTTP %d" % status)
@@ -125,6 +152,14 @@ def resolve(url, hops=6):
         try:
             status, loc, body = _curl(url, follow=False, timeout=12)
         except Exception:  # noqa: BLE001
+            break
+        if status in (403, 429, 503) and _proxied(url):
+            # visit.desidime.com refused the runner too: let ScrapingAnt follow the
+            # whole chain and look for the id in the page it lands on
+            try:
+                found |= _ids_in(_via_ant(url)[:300000])
+            except Exception:  # noqa: BLE001
+                pass
             break
         if 300 <= status < 400 and loc:
             url = urllib.parse.urljoin(url, loc)
