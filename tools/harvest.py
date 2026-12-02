@@ -91,23 +91,28 @@ def _urllib(url, follow, timeout, why):
 
 # DesiDime answers GitHub's runners with 403 (since ~18 Nov 2026), so with a
 # ScrapingAnt key (RS_SCRAPING_KEY, the SCRAPING_KEY secret) every desidime.com
-# read goes through ScrapingAnt from an Indian IP: plain first (~1 credit),
-# residential if that is refused too.
+# read goes through ScrapingAnt from an Indian IP (plain, 1 credit a call).
+# Budget: under 5,000 calls a month, so DesiDime is read ONCE a day (first tick
+# after 21:00 IST, see run()) and each read stops at RS_ANT_MAX calls (150 ->
+# at most ~4,500 a month). Deals left unread are picked up the next day.
 ANT_KEY = os.environ.get("RS_SCRAPING_KEY", "").strip()
 ANT_URL = "https://api.scrapingant.com/v2/general?url={url}&x-api-key={key}&browser=false&proxy_country=IN"
+ANT_MAX = int(os.environ.get("RS_ANT_MAX", "150"))
+ANT_USED = [0]
+DESIDIME_HOUR_IST = 21
 
 
 def _via_ant(url, timeout=60):
-    last = None
-    for extra in ("", "&proxy_type=residential"):
-        target = ANT_URL.format(url=urllib.parse.quote(url, safe=""), key=ANT_KEY) + extra
-        try:
-            req = urllib.request.Request(target, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:  # noqa: BLE001
-            last = e
-    raise IOError("scrapingant: %s" % last)
+    if ANT_USED[0] >= ANT_MAX:
+        raise IOError("scrapingant: daily cap of %d calls reached" % ANT_MAX)
+    ANT_USED[0] += 1
+    target = ANT_URL.format(url=urllib.parse.quote(url, safe=""), key=ANT_KEY)
+    try:
+        req = urllib.request.Request(target, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        raise IOError("scrapingant: %s" % e)
 
 
 def _proxied(url):
@@ -257,7 +262,18 @@ def run(log=print):
     done = set(state.get("deals", []))
     known = {r["ad"] for r in seed["rewards"]}
 
-    got = harvest_desidime(done, log)
+    # DesiDime costs ScrapingAnt calls: once per IST day, on the first tick after 21:00 IST
+    ist = time.gmtime(time.time() + 5.5 * 3600)
+    today = time.strftime("%Y-%m-%d", ist)
+    got = []
+    if not ANT_KEY:
+        got = harvest_desidime(done, log)
+    elif ist.tm_hour >= DESIDIME_HOUR_IST and state.get("desidimeDay") != today:
+        got = harvest_desidime(done, log)
+        state["desidimeDay"] = today
+        log("  desidime: %d ScrapingAnt calls (cap %d)" % (ANT_USED[0], ANT_MAX))
+    else:
+        log("  desidime: skipped (once a day after %d:00 IST, last %s)" % (DESIDIME_HOUR_IST, state.get("desidimeDay", "never")))
     chans = [c.strip() for c in os.environ.get("RS_CHANNELS", ",".join(DEFAULT_CHANNELS)).split(",") if c.strip()]
     for ch in chans:
         g, cursors["tg:" + ch] = harvest_telegram(ch, int(cursors.get("tg:" + ch, 0)), log)
