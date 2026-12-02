@@ -51,7 +51,7 @@
     All: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
   };
 
-  let savedPay = "all"; try { savedPay = localStorage.getItem("rs-pay") || "all"; } catch (e) { /* private window */ }
+  let savedPay = "all"; try { savedPay = localStorage.getItem("rs-pay2") || "all"; } catch (e) { /* private window */ }
   const S = { rewards: [], amount: 0, cat: "", sub: new Set(), kind: "All", state: "live", q: "", pay: savedPay };
   const KIND_ICON = { shop: "S", gift: "G", bills: "B", food: "F", travel: "T", store: "O", money: "M", mission: "W" };
   const kindIcon = (k) => ICON[KIND_ICON[k] || k] || ICON.All;
@@ -327,7 +327,7 @@
   $("#amount").addEventListener("input", (e) => { S.amount = +e.target.value || 0; renderPlanner(); });
   $("#q").addEventListener("input", (e) => { S.q = e.target.value; renderBoard(); });
   $$("#paySeg button").forEach((b) => (b.onclick = () => {
-    S.pay = b.dataset.v; try { localStorage.setItem("rs-pay", S.pay); } catch (e) { /* private window */ }
+    S.pay = b.dataset.v; try { localStorage.setItem("rs-pay2", S.pay); } catch (e) { /* private window */ }
     S.sub.clear(); renderPlanner(); renderFilters(); renderBoard();
   }));
 
