@@ -149,7 +149,10 @@
   function subOf(r) {
     if (isSitewide(r)) return "";
     if (S.cat.startsWith("k:")) return logoName(r) || displayName(r);
-    return categoryOf(r).replace(/\b(e-?)?gift\s*cards?\b|\bcodes?\b|\bshopping\b|\bbrand\b/gi, "").replace(/^select\s+/i, "").replace(/\s+/g, " ").trim() || categoryOf(r);
+    // No category from Amazon (e.g. the Google Play recharge-code reward): name it by its logo,
+    // or it would match every sub-pick and show under the wrong gift card.
+    const name = categoryOf(r) || logoName(r);
+    return name.replace(/\b(e-?)?gift\s*cards?\b|\bcodes?\b|\brecharge\b|\bshopping\b|\bbrand\b/gi, "").replace(/^select\s+/i, "").replace(/\s+/g, " ").trim() || name;
   }
   function subChoices() {
     if (!S.cat) return [];
