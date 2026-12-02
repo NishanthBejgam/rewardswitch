@@ -1,62 +1,16 @@
 {
-  "checkedAt": "2026-11-18T00:45:53+0000",
+  "checkedAt": "2026-12-02T07:45:34+0000",
   "cursors": {
     "tg:Amazonlootdeals7": 0,
     "tg:IndianDealsTrick": 0,
-    "tg:TrickXpert": 39692,
+    "tg:TrickXpert": 39697,
     "tg:bigtricks": 0,
-    "tg:dealbee": 198241,
-    "tg:dealsmagnet": 274520,
+    "tg:dealbee": 199481,
+    "tg:dealsmagnet": 275386,
     "tg:dealsnloot": 0,
-    "tg:desidime": 205993
+    "tg:desidime": 206412
   },
   "deals": [
-    "2171933",
-    "2171939",
-    "2171950",
-    "2171960",
-    "2171961",
-    "2171974",
-    "2171981",
-    "2171993",
-    "2171995",
-    "2172008",
-    "2172017",
-    "2172020",
-    "2172022",
-    "2172025",
-    "2172036",
-    "2172038",
-    "2172039",
-    "2172054",
-    "2172070",
-    "2172078",
-    "2172080",
-    "2172081",
-    "2172083",
-    "2172084",
-    "2172087",
-    "2172092",
-    "2172094",
-    "2172101",
-    "2172115",
-    "2172116",
-    "2172117",
-    "2172118",
-    "2172120",
-    "2172126",
-    "2172128",
-    "2172141",
-    "2172162",
-    "2172172",
-    "2172175",
-    "2172179",
-    "2172180",
-    "2172194",
-    "2172198",
-    "2172199",
-    "2172200",
-    "2172207",
     "2172215",
     "2172222",
     "2172224",
@@ -4010,7 +3964,53 @@
     "2199136",
     "2199137",
     "2199149",
-    "2199156"
+    "2199156",
+    "2199173",
+    "2199178",
+    "2199201",
+    "2199202",
+    "2199221",
+    "2199222",
+    "2199228",
+    "2199231",
+    "2199237",
+    "2199245",
+    "2199269",
+    "2199275",
+    "2199345",
+    "2199423",
+    "2199444",
+    "2199457",
+    "2199467",
+    "2199565",
+    "2199914",
+    "2199921",
+    "2201045",
+    "2201331",
+    "2201389",
+    "2201395",
+    "2201402",
+    "2201407",
+    "2201417",
+    "2201431",
+    "2201435",
+    "2202858",
+    "2202861",
+    "2202947",
+    "2203077",
+    "2203392",
+    "2203418",
+    "2204441",
+    "2204450",
+    "2204451",
+    "2204473",
+    "2204494",
+    "2204504",
+    "2204681",
+    "2204947",
+    "2204950",
+    "2204953",
+    "2204957"
   ],
   "seen": {
     "235DEBC5E5LGS": {
@@ -4073,6 +4073,11 @@
       "post": "recharge-bill-get-up-to-2193041",
       "source": "desidime:2193041"
     },
+    "4CSQBZI5LQDBS": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-pay-lenovo-get-2204441",
+      "source": "desidime:2204441"
+    },
     "4F5NZ66PWVY7K": {
       "firstSeen": "2026-10-08T05:31:26+0000",
       "post": "10-cashback-on-amazon-pay-2175932",
@@ -4102,6 +4107,11 @@
       "firstSeen": "2026-10-08T11:45:55+0000",
       "post": "bumper-rewards-unlock-bill-payments-2176355",
       "source": "desidime:2176355"
+    },
+    "4REKOVTIO56CI": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "https-www-amazon-in-h-rewards-dp-amzn1-rewards-rewardad-4rekovtio56ci-rdpf-en-2204494",
+      "source": "desidime:2204494"
     },
     "4WPIM3IWUTQYM": {
       "firstSeen": "2026-09-30T19:16:28+0000",
@@ -4258,6 +4268,11 @@
       "post": "amazon-shopping-get-up-to-2184252",
       "source": "desidime:2184252"
     },
+    "B45JF3IZ3OKFG": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-send-20-get-10-2204450",
+      "source": "desidime:2204450"
+    },
     "BAVWVN5NPTOYI": {
       "firstSeen": "2026-10-20T18:01:33+0000",
       "post": "bus-ticket-on-amazon-get-2184867",
@@ -4277,6 +4292,11 @@
       "firstSeen": "2026-09-25T01:45:20+0530",
       "post": "place-a-successful-google-play-2165141",
       "source": "desidime:2165141"
+    },
+    "BZJ6R2UEITYT6": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-pay-lenovo-get-2204441",
+      "source": "desidime:2204441"
     },
     "C6JFJKTX4SVEG": {
       "firstSeen": "2026-10-08T20:45:59+0000",
@@ -4337,6 +4357,11 @@
       "firstSeen": "2026-10-01T00:15:47+0000",
       "post": "amazon-food-grocery-rewards-2171025",
       "source": "desidime:2171025"
+    },
+    "DRO2JMMVY22R6": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-pay-lenovo-get-2204441",
+      "source": "desidime:2204441"
     },
     "DVZ4MANPQEWP6": {
       "firstSeen": "2026-09-30T18:46:09+0000",
@@ -4537,6 +4562,11 @@
       "firstSeen": "2026-10-01T06:45:55+0000",
       "post": "rs-25-cashback-on-rs-100-2171262",
       "source": "desidime:2171262"
+    },
+    "JMXUMCUDAMFVC": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-shopping-get-flat-100-2204473",
+      "source": "desidime:2204473"
     },
     "JO6AXEIZ3GAUO": {
       "firstSeen": "2026-10-01T07:01:29+0000",
@@ -4977,6 +5007,11 @@
       "firstSeen": "2026-10-28T17:16:04+0000",
       "post": "💰 Flat ₹15 back on Add Money payments A simple user-specific cashback offer on Amazon 💸 ₹1",
       "source": "tg:desidime:205233"
+    },
+    "Y6LNF4JK6OGC6": {
+      "firstSeen": "2026-12-02T07:45:34+0000",
+      "post": "amazon-pay-lenovo-get-2204441",
+      "source": "desidime:2204441"
     },
     "Y6MWRHA2WMRYU": {
       "firstSeen": "2026-11-04T22:01:21+0000",
