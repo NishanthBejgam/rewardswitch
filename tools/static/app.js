@@ -51,7 +51,7 @@
     All: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
   };
 
-  let savedPay = "card"; try { savedPay = localStorage.getItem("rs-pay") || "card"; } catch (e) { /* private window */ }
+  let savedPay = "all"; try { savedPay = localStorage.getItem("rs-pay") || "all"; } catch (e) { /* private window */ }
   const S = { rewards: [], amount: 0, cat: "", sub: new Set(), kind: "All", state: "live", q: "", pay: savedPay };
   const KIND_ICON = { shop: "S", gift: "G", bills: "B", food: "F", travel: "T", store: "O", money: "M", mission: "W" };
   const kindIcon = (k) => ICON[KIND_ICON[k] || k] || ICON.All;
