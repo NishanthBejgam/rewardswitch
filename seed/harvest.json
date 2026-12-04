@@ -1,23 +1,16 @@
 {
-  "checkedAt": "2026-12-02T07:45:34+0000",
+  "checkedAt": "2026-12-04T08:01:30+0000",
   "cursors": {
     "tg:Amazonlootdeals7": 0,
     "tg:IndianDealsTrick": 0,
     "tg:TrickXpert": 39697,
     "tg:bigtricks": 0,
-    "tg:dealbee": 199481,
-    "tg:dealsmagnet": 275386,
+    "tg:dealbee": 199702,
+    "tg:dealsmagnet": 275561,
     "tg:dealsnloot": 0,
-    "tg:desidime": 206412
+    "tg:desidime": 206472
   },
   "deals": [
-    "2172215",
-    "2172222",
-    "2172224",
-    "2172230",
-    "2172238",
-    "2172267",
-    "2172269",
     "2172270",
     "2172281",
     "2172293",
@@ -3988,12 +3981,14 @@
     "2201045",
     "2201331",
     "2201389",
+    "2201392",
     "2201395",
     "2201402",
     "2201407",
     "2201417",
     "2201431",
     "2201435",
+    "2201449",
     "2202858",
     "2202861",
     "2202947",
@@ -4010,8 +4005,14 @@
     "2204947",
     "2204950",
     "2204953",
-    "2204957"
+    "2204957",
+    "2204961",
+    "2204962",
+    "2204963",
+    "2205145",
+    "2205245"
   ],
+  "desidimeDay": "2026-12-03",
   "seen": {
     "235DEBC5E5LGS": {
       "firstSeen": "2026-09-25T03:31:17+0000",
@@ -4462,6 +4463,11 @@
       "firstSeen": "2026-10-21T05:01:39+0000",
       "post": "amazon-bus-booking-get-20-2185026",
       "source": "desidime:2185026"
+    },
+    "GIIRI5A7S3WHY": {
+      "firstSeen": "2026-12-04T08:01:30+0000",
+      "post": "10% off on - Amazon Pay Later - Recharge/Bill GET UP TO ₹10 BACK Min order: ₹20 (Account S",
+      "source": "tg:desidime:206472"
     },
     "GL57OE42HS7OE": {
       "firstSeen": "2026-10-24T09:01:42+0000",
